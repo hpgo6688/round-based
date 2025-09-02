@@ -20,16 +20,19 @@ futures-util = { version = "0.3", default-features = false, features = ["sink"] 
 phantom-type = { version = "0.3", default-features = false }
 tracing = { version = "0.1", default-features = false }
 thiserror = { version = "2", default-features = false }
-
+futures = { version = "0.3", default-features = false, features = ["alloc", "std"] }
 round-based-derive = { version = "0.2", optional = true, path = "../round-based-derive" }
 
-tokio = { version = "1", features = ["rt"], optional = true }
+tokio = { version = "1", features = ["rt", "macros"], optional = true }
 tokio-stream = { version = "0.1", features = ["sync"], optional = true }
+tokio-tungstenite = { version = "0.20", optional = true }
+tokio-util = { version = "0.7", optional = true }
+serde = { version = "1.0", features = ["derive"], optional = true }
+serde_json = { version = "1.0", optional = true }
 
 [dev-dependencies]
 trybuild = "1"
 matches = "0.1"
-futures = { version = "0.3", default-features = false }
 tokio = { version = "1", features = ["macros"] }
 hex = "0.4"
 
@@ -45,6 +48,7 @@ sim = ["state-machine"]
 sim-async = ["sim", "tokio/sync", "tokio-stream", "futures-util/alloc"]
 derive = ["round-based-derive"]
 runtime-tokio = ["tokio"]
+websocket = ["tokio", "tokio-tungstenite", "tokio-util/compat", "serde", "serde_json"]
 
 [[test]]
 name = "derive"

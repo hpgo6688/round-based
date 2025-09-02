@@ -11,7 +11,18 @@ extern crate alloc;
 mod _unused_deps {
     // We don't use it directly, but we need to enable `serde` feature
     use generic_array as _;
+    // We don't use it directly, but we need it for tests
+    use hex as _;
+    // We don't use it directly, but we need it for the binary
+    use clap as _;
+    // We don't use it directly, but we need it for the binary
+    use tokio as _;
+    // We don't use it directly, but we need it for the binary
+    use rand_dev as _;
 }
+
+#[cfg(feature = "websocket")]
+pub mod websocket_example;
 
 use alloc::{vec, vec::Vec};
 

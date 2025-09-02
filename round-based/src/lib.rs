@@ -65,6 +65,9 @@ mod false_positives {
     use {hex as _, rand as _, rand_dev as _};
 }
 
+// Fix unused crate dependency warning
+use tokio_util as _;
+
 mod delivery;
 pub mod party;
 pub mod rounds_router;
@@ -74,6 +77,9 @@ pub mod state_machine;
 
 #[cfg(feature = "sim")]
 pub mod sim;
+
+#[cfg(feature = "websocket")]
+pub mod websocket;
 
 pub use self::delivery::*;
 #[doc(no_inline)]

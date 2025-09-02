@@ -7,8 +7,8 @@ publish = false
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-round-based = { path = "../../round-based", default-features = false, features = ["derive"] }
-
+round-based = { path = "../../round-based", default-features = false, features = ["derive", "websocket"] }
+clap = { version = "4.0", features = ["derive"] }
 rand_core = { version = "0.6", default-features = false }
 sha2 = { version = "0.10", default-features = false }
 serde = { version = "1", default-features = false, features = ["derive"] }
@@ -18,10 +18,22 @@ thiserror = { version = "2", default-features = false }
 # We don't use it directy, but we need to enable `serde` feature
 generic-array = { version = "0.14", features = ["serde"] }
 
+# WebSocket dependencies
+tokio = { version = "1.15", features = ["rt-multi-thread", "macros", "rt", "net", "sync", "time"] }
+hex = "0.4"
+rand_dev = "0.1"
+
+[features]
+default = []
+websocket = []
+
 [dev-dependencies]
-round-based = { path = "../../round-based", features = ["derive", "sim", "state-machine"]  }
+round-based = { path = "../../round-based", features = ["derive", "sim", "state-machine", "sim-async"]  }
 tokio = { version = "1.15", features = ["macros", "rt"] }
 hex = "0.4"
 rand_dev = "0.1"
 rand = "0.8"
 
+[[bin]]
+name = "ws_example"
+path = "src/main.rs"
